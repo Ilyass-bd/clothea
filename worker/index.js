@@ -10,7 +10,9 @@ const sha256 = async (value) => new Uint8Array(await crypto.subtle.digest('SHA-2
 /** Compares hashes so the answer time does not reveal the password. */
 async function isOwner(request, env) {
   if (!env.OWNER_KEY) return false
-  const given = (request.headers.get('Authorization') ?? '').replace(/^Bearer /, '')
+  // Headers only carry plain letters, so the page encodes the password (accents, Arabic).
+  let given
+  try { given = decodeURIComponent((request.headers.get('Authorization') ?? '').replace(/^Bearer /, '')) } catch { return false }
   const [a, b] = await Promise.all([sha256(given), sha256(env.OWNER_KEY)])
   return a.reduce((diff, byte, i) => diff | (byte ^ b[i]), 0) === 0
 }

@@ -16,7 +16,7 @@ export default function Owner({ t, lang, tools }) {
   const [tab, setTab] = useState('orders')
   const [filter, setFilter] = useState('all')
 
-  const api = useCallback((path, options) => fetch(`/api/owner/${path}`, { ...options, headers: { Authorization: `Bearer ${key}` } }), [key])
+  const api = useCallback((path, options) => fetch(`/api/owner/${path}`, { ...options, headers: { Authorization: `Bearer ${encodeURIComponent(key)}` } }), [key])
   const load = useCallback(async () => {
     if (!key) return
     try {

@@ -25,7 +25,7 @@ function env() {
 }
 
 const call = (e, method, path, body, key) => handle(new Request(`http://test${path}`, {
-  method, body: body && JSON.stringify(body), headers: key ? { Authorization: `Bearer ${key}` } : {},
+  method, body: body && JSON.stringify(body), headers: key ? { Authorization: `Bearer ${encodeURIComponent(key)}` } : {},
 }), e)
 const runner = variantKey('runner', 'white', '42')
 const entry = { name: 'Test', phone: '+212 6 00 00 00 00', method: 'delivery', city: 'Casablanca', address: '3 rue Exemple', lines: [{ key: runner, qty: 1 }] }
@@ -127,6 +127,16 @@ test('an order and a complaint alert the owner without personal details, even if
   assert.doesNotMatch(JSON.stringify(sent), /Sara|0600|Exemple|taille/)
   globalThis.fetch.mock.mockImplementation(async () => { throw new Error('offline') })
   assert.equal((await call(e, 'POST', '/api/orders', entry)).status, 201)
+})
+
+test('the owner password may hold accents, Arabic and signs', async () => {
+  for (const key of ['été-100%', 'كلمة السر', 'a+b c&d']) {
+    const e = { ...env(), OWNER_KEY: key }
+    assert.equal((await call(e, 'GET', '/api/owner/orders', undefined, key)).status, 200)
+    assert.equal((await call(e, 'GET', '/api/owner/orders', undefined, key + 'x')).status, 401)
+  }
+  const broken = new Request('http://test/api/owner/orders', { headers: { Authorization: 'Bearer %E0%' } })
+  assert.equal((await handle(broken, env())).status, 401)
 })
 
 test('the three languages have the same texts and name every colour', () => {
