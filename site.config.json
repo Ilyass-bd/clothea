@@ -1,0 +1,587 @@
+{
+  "name": "Clothea",
+  "whatsappNumber": "+212701146769",
+  "phone": "+212 701 146 769",
+  "address": {
+    "fr": "24 avenue Exemple, Casablanca",
+    "en": "24 Example Avenue, Casablanca",
+    "ar": "24 شارع المثال، الدار البيضاء"
+  },
+  "hours": {
+    "fr": "Tous les jours, 10:00 à 21:00",
+    "en": "Every day, 10:00 to 21:00",
+    "ar": "كل يوم، من 10:00 إلى 21:00"
+  },
+  "delivery": {
+    "fee": 35,
+    "freeFrom": 500,
+    "city": {
+      "fr": "Casablanca",
+      "en": "Casablanca",
+      "ar": "الدار البيضاء"
+    },
+    "cityDays": "1–2",
+    "otherDays": "2–5"
+  },
+  "colors": {
+    "bg": "#ffffff",
+    "card": "#f3f2f0",
+    "ink": "#141414",
+    "muted": "#605e5b",
+    "line": "#dcd9d4",
+    "accent": "#141414",
+    "accentInk": "#ffffff",
+    "mark": "#e9ddca",
+    "markInk": "#141414",
+    "sale": "#b3112a"
+  },
+  "darkColors": {
+    "bg": "#121212",
+    "card": "#1e1e1e",
+    "ink": "#f2f1ee",
+    "muted": "#aaa7a2",
+    "line": "#3a3936",
+    "accent": "#f2f1ee",
+    "accentInk": "#121212",
+    "mark": "#e9ddca",
+    "markInk": "#141414",
+    "sale": "#ff8a95"
+  },
+  "departments": [
+    "shoes",
+    "sandals",
+    "clothes"
+  ],
+  "audiences": [
+    "women",
+    "men",
+    "kids"
+  ],
+  "products": [
+    {
+      "id": "runner",
+      "dept": "shoes",
+      "for": [
+        "men",
+        "women"
+      ],
+      "price": 349,
+      "was": 420,
+      "sizes": [
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44"
+      ],
+      "colors": [
+        {
+          "id": "white",
+          "hex": "#f4f4f1"
+        }
+      ],
+      "name": {
+        "fr": "Baskets blanches",
+        "en": "White sneakers",
+        "ar": "حذاء رياضي أبيض"
+      },
+      "info": {
+        "fr": "Dessus lisse, semelle souple",
+        "en": "Smooth upper, soft sole",
+        "ar": "سطح أملس ونعل مرن"
+      },
+      "photo": "runner.webp"
+    },
+    {
+      "id": "boot",
+      "dept": "shoes",
+      "for": [
+        "men"
+      ],
+      "price": 520,
+      "sizes": [
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45"
+      ],
+      "colors": [
+        {
+          "id": "brown",
+          "hex": "#a9652f"
+        }
+      ],
+      "name": {
+        "fr": "Bottines à lacets en cuir",
+        "en": "Leather lace-up boots",
+        "ar": "حذاء جلدي برباط"
+      },
+      "info": {
+        "fr": "Cuir avec perforations",
+        "en": "Brogue-detail leather",
+        "ar": "جلد بزخرفة مثقبة"
+      },
+      "photo": "boot.webp"
+    },
+    {
+      "id": "heel",
+      "dept": "shoes",
+      "for": [
+        "women"
+      ],
+      "price": 290,
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40"
+      ],
+      "colors": [
+        {
+          "id": "beige",
+          "hex": "#d8c5ad"
+        }
+      ],
+      "name": {
+        "fr": "Escarpins",
+        "en": "Court heels",
+        "ar": "حذاء بكعب"
+      },
+      "info": {
+        "fr": "Talon de 7 cm",
+        "en": "7 cm heel",
+        "ar": "كعب 7 سم"
+      },
+      "photo": "heel.webp"
+    },
+    {
+      "id": "kidsneaker",
+      "dept": "shoes",
+      "for": [
+        "kids"
+      ],
+      "price": 199,
+      "sizes": [
+        "28",
+        "29",
+        "30",
+        "31",
+        "32",
+        "33",
+        "34",
+        "35"
+      ],
+      "colors": [
+        {
+          "id": "beige",
+          "hex": "#d8c5ad"
+        }
+      ],
+      "name": {
+        "fr": "Baskets montantes enfant",
+        "en": "Kids' high-top sneakers",
+        "ar": "حذاء أطفال بعنق"
+      },
+      "info": {
+        "fr": "Lacets roses",
+        "en": "Pink laces",
+        "ar": "برباط وردي"
+      },
+      "photo": "kidsneaker.webp"
+    },
+    {
+      "id": "sandal",
+      "dept": "sandals",
+      "for": [
+        "women",
+        "men"
+      ],
+      "price": 180,
+      "sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41"
+      ],
+      "colors": [
+        {
+          "id": "black",
+          "hex": "#1c1c1e"
+        }
+      ],
+      "name": {
+        "fr": "Sandales à deux brides",
+        "en": "Two-strap sandals",
+        "ar": "صندل بشريطين"
+      },
+      "info": {
+        "fr": "Boucles réglables",
+        "en": "Adjustable buckles",
+        "ar": "إبزيمات قابلة للتعديل"
+      },
+      "photo": "sandal.webp"
+    },
+    {
+      "id": "belgha",
+      "dept": "sandals",
+      "for": [
+        "men",
+        "women"
+      ],
+      "price": 160,
+      "sizes": [
+        "37",
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44"
+      ],
+      "colors": [
+        {
+          "id": "orange",
+          "hex": "#e0662a"
+        }
+      ],
+      "name": {
+        "fr": "Belgha en cuir",
+        "en": "Leather belgha slippers",
+        "ar": "بلغة جلدية"
+      },
+      "info": {
+        "fr": "Façon traditionnelle",
+        "en": "Made the traditional way",
+        "ar": "بالطريقة التقليدية"
+      },
+      "photo": "belgha.webp"
+    },
+    {
+      "id": "slide",
+      "dept": "sandals",
+      "for": [
+        "men",
+        "kids"
+      ],
+      "price": 89,
+      "sizes": [
+        "30",
+        "32",
+        "34",
+        "40",
+        "42",
+        "44"
+      ],
+      "colors": [
+        {
+          "id": "blue",
+          "hex": "#4a78a8"
+        }
+      ],
+      "name": {
+        "fr": "Tongs",
+        "en": "Flip-flops",
+        "ar": "صندل بإصبع"
+      },
+      "info": {
+        "fr": "Légères, sèchent vite",
+        "en": "Light and quick to dry",
+        "ar": "خفيف وسريع الجفاف"
+      },
+      "photo": "slide.webp"
+    },
+    {
+      "id": "tshirt",
+      "dept": "clothes",
+      "for": [
+        "men",
+        "women"
+      ],
+      "price": 99,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        {
+          "id": "white",
+          "hex": "#f4f4f1"
+        }
+      ],
+      "name": {
+        "fr": "T-shirt en coton",
+        "en": "Cotton T-shirt",
+        "ar": "تيشيرت قطني"
+      },
+      "info": {
+        "fr": "100 % coton",
+        "en": "100% cotton",
+        "ar": "قطن 100%"
+      },
+      "photo": "tshirt.webp"
+    },
+    {
+      "id": "hoodie",
+      "dept": "clothes",
+      "for": [
+        "men",
+        "women"
+      ],
+      "price": 249,
+      "was": 299,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        {
+          "id": "white",
+          "hex": "#f4f4f1"
+        }
+      ],
+      "name": {
+        "fr": "Sweat à capuche",
+        "en": "Hoodie",
+        "ar": "سويت شيرت بقبعة"
+      },
+      "info": {
+        "fr": "Intérieur molletonné",
+        "en": "Brushed inside",
+        "ar": "بطانة دافئة"
+      },
+      "photo": "hoodie.webp"
+    },
+    {
+      "id": "jeans",
+      "dept": "clothes",
+      "for": [
+        "men",
+        "women"
+      ],
+      "price": 279,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        {
+          "id": "blue",
+          "hex": "#4a78a8",
+          "photo": "jeans-blue.webp"
+        },
+        {
+          "id": "black",
+          "hex": "#1c1c1e",
+          "photo": "jeans-black.webp"
+        }
+      ],
+      "name": {
+        "fr": "Jean coupe droite",
+        "en": "Straight jeans",
+        "ar": "سروال جينز مستقيم"
+      },
+      "info": {
+        "fr": "Coton avec un peu d’élasthanne",
+        "en": "Cotton with a little stretch",
+        "ar": "قطن مع قليل من المطاط"
+      }
+    },
+    {
+      "id": "dress",
+      "dept": "clothes",
+      "for": [
+        "women"
+      ],
+      "price": 320,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        {
+          "id": "green",
+          "hex": "#3f7c72"
+        }
+      ],
+      "name": {
+        "fr": "Robe longue",
+        "en": "Long dress",
+        "ar": "فستان طويل"
+      },
+      "info": {
+        "fr": "Tissu fluide",
+        "en": "Flowing fabric",
+        "ar": "قماش انسيابي"
+      },
+      "photo": "dress.webp"
+    },
+    {
+      "id": "evening",
+      "dept": "clothes",
+      "for": [
+        "women"
+      ],
+      "price": 450,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        {
+          "id": "red",
+          "hex": "#b3121f"
+        }
+      ],
+      "photo": "evening.webp",
+      "name": {
+        "fr": "Robe de soirée",
+        "en": "Evening dress",
+        "ar": "فستان سهرة"
+      },
+      "info": {
+        "fr": "Drapé long",
+        "en": "Long draped train",
+        "ar": "بذيل طويل منسدل"
+      }
+    },
+    {
+      "id": "djellaba",
+      "dept": "clothes",
+      "for": [
+        "men"
+      ],
+      "price": 390,
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        {
+          "id": "white",
+          "hex": "#f4f4f1"
+        }
+      ],
+      "name": {
+        "fr": "Djellaba",
+        "en": "Djellaba",
+        "ar": "جلابة"
+      },
+      "info": {
+        "fr": "Avec capuche",
+        "en": "With hood",
+        "ar": "بالقب"
+      },
+      "photo": "djellaba.webp"
+    },
+    {
+      "id": "kidset",
+      "dept": "clothes",
+      "for": [
+        "kids"
+      ],
+      "price": 119,
+      "sizes": [
+        "4",
+        "6",
+        "8",
+        "10"
+      ],
+      "colors": [
+        {
+          "id": "white",
+          "hex": "#f4f4f1"
+        }
+      ],
+      "name": {
+        "fr": "T-shirt enfant",
+        "en": "Kids' T-shirt",
+        "ar": "تيشيرت للأطفال"
+      },
+      "info": {
+        "fr": "Taille en années",
+        "en": "Size is age in years",
+        "ar": "المقاس حسب العمر"
+      },
+      "photo": "kidset.webp"
+    }
+  ],
+  "sizeGuide": [
+    [
+      "28",
+      17.5
+    ],
+    [
+      "30",
+      19
+    ],
+    [
+      "32",
+      20
+    ],
+    [
+      "34",
+      21.5
+    ],
+    [
+      "36",
+      23
+    ],
+    [
+      "37",
+      23.5
+    ],
+    [
+      "38",
+      24
+    ],
+    [
+      "39",
+      25
+    ],
+    [
+      "40",
+      25.5
+    ],
+    [
+      "41",
+      26
+    ],
+    [
+      "42",
+      27
+    ],
+    [
+      "43",
+      27.5
+    ],
+    [
+      "44",
+      28
+    ],
+    [
+      "45",
+      29
+    ]
+  ],
+  "exchangeDays": 7
+}

@@ -1,0 +1,92 @@
+# Clothea
+
+A demo shop for shoes, sandals and clothes. It is not a real business: the name, products, prices and address are samples.
+
+## What it does
+
+- **Size first:** the customer picks a shoe size and a clothing size and sees only what is available in them.
+- A picture slider, filters (who for, price range, sizes, colour, on sale) and sorting.
+- Colours, sizes, discounts, cart, delivery or pickup, payment on receipt.
+- Orders are saved, can be sent on WhatsApp, and the customer sees their status.
+- **Delivery and exchange terms:** shown above the products, in the cart and in the footer. Change `delivery` and `exchangeDays` in `site.config.json`; the wording is in `src/i18n.js`.
+- **Alerts:** a Telegram message for each new order or customer message (see below).
+- **Complaints and messages:** a customer writes without an account and reads the answer on the site. Deleted after 180 days.
+- **Owner area** (`/#/owner`): an inbox with the longest wait first, orders and their status, today's and the week's sales, sold-out sizes per colour.
+- French, English and Arabic (right to left), light and dark.
+
+## How it works
+
+- `src/` is the website (React and Vite).
+- `worker/index.js` is the server, a Cloudflare Worker with a D1 database.
+- `shared/rules.js` holds the order rules, used by both. The server recalculates every price.
+
+Delivery costs 35 DH, free from 500 DH. Orders are deleted after 90 days. A phone number can send 3 orders every ten minutes.
+
+## Adapt it for a client
+
+Edit `site.config.json`. Photos are in `public/photos/`; a product has a `photo`, or one per colour.
+
+Stock is marked sold out by hand; the shop does not count pieces.
+
+## Run it
+
+Node 22 or newer. Create a file named `.dev.vars` containing `OWNER_KEY=` followed by a long password, then:
+
+```powershell
+npm install
+```
+
+```powershell
+npm start
+```
+
+Open http://localhost:8787. On Windows, if the database cannot be opened, the folder path is too long: move the project to a shorter one.
+
+```powershell
+npm test
+```
+
+## Put it online (free, Cloudflare)
+
+1. `npx wrangler login`
+2. `npx wrangler d1 create clothea`, then copy the printed id into `wrangler.jsonc`.
+3. `npx wrangler d1 execute clothea --remote --file=schema.sql`
+4. `npm run deploy`
+5. `npx wrangler secret put OWNER_KEY`
+
+## Credits
+
+Fonts: Archivo and Readex Pro (SIL Open Font License). Photos from [Unsplash](https://unsplash.com/license), free for commercial use. Some show real brands: replace them with the shop's own photos before selling.
+
+| File | Source (https://images.unsplash.com/photo-…) |
+|---|---|
+| runner.webp | 1608379743498-ac08f6d022ba |
+| boot.webp | 1638609348722-aa2a3a67db26 |
+| heel.webp | 1535043934128-cf0b28d52f95 |
+| kidsneaker.webp | 1552912276-56ef47874741 |
+| sandal.webp | 1625318880107-49baad6765fd |
+| belgha.webp | 1761416182630-9a5a974e3fca |
+| slide.webp | 1785486249790-f1445687f7d4 |
+| tshirt.webp | 1581655353564-df123a1eb820 |
+| hoodie.webp | 1620799140188-3b2a02fd9a77 |
+| jeans-blue.webp | 1714143136372-ddaf8b606da7 |
+| jeans-black.webp | 1718252540511-e958742e4165 |
+| dress.webp | 1580461118558-8d138b0298b5 |
+| evening.webp | 1772571157276-a76fa80f2a1a |
+| djellaba.webp | 1542058186993-286fdce0b580 |
+| kidset.webp | 1622290291468-a28f7a7dc6a8 |
+| hero-1.jpg | 1551488831-00ddcb6c6bd3 |
+| hero-2.jpg | 1622532470022-24107cac5ef3 |
+| hero-3.jpg | 1596356453261-0d265ae2520a |
+
+## Telegram alerts
+
+1. In Telegram, open **@BotFather**, send `/newbot` and follow the questions. It gives you a token.
+2. Add the line `TELEGRAM_BOT_TOKEN=your-token` to `.dev.vars`. Keep the token private.
+3. Open your new bot and send it any message.
+4. Run `npm run alerts`. It saves your chat number and sends a test.
+
+Online, set both values once with `npx wrangler secret put TELEGRAM_BOT_TOKEN` and `npx wrangler secret put TELEGRAM_CHAT_ID`.
+An alert holds the order or message number, the total and a link. It never holds a customer's name, phone or address.
+
+Photos with a visible brand label (both jeans, the sandals, the T-shirt and the kids set) have that label blurred.
