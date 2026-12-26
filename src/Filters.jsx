@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import config from '../site.config.json'
+import config from './shop.js'
 
 const sizesOf = (isClothes) => [...new Set(config.products.filter((p) => (p.dept === 'clothes') === isClothes).flatMap((p) => p.sizes))]
 const order = ['4', '6', '8', '10', 'S', 'M', 'L', 'XL', 'XXL']
@@ -64,7 +64,7 @@ export default function Filters({ open, onClose, t, filters, change, clear, coun
           </div>
         </fieldset>
 
-        <label className="switch"><input type="checkbox" checked={sale} onChange={(e) => change({ sale: e.target.checked })} />{t.onSale}</label>
+        {config.promo && <label className="switch"><input type="checkbox" checked={sale} onChange={(e) => change({ sale: e.target.checked })} />{t.onSale}</label>}
 
         <div className="filter-foot">
           <button className="link" onClick={clear}>{t.clearAll}</button>

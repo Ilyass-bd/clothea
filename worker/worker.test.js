@@ -5,8 +5,12 @@ import { readFileSync } from 'node:fs'
 import { DatabaseSync } from 'node:sqlite'
 import { handle } from './index.js'
 import config from '../site.config.json' with { type: 'json' }
-import { changeQty, filterProducts, orderMessage, sortProducts, totals, variantKey } from '../shared/rules.js'
+import { changeQty, filterProducts, orderMessage, sortProducts, totals, variantKey, withPromo } from '../shared/rules.js'
 import { strings } from '../src/i18n.js'
+
+const during = Date.parse('2027-01-15T23:00:00+01:00')
+const after = Date.parse('2027-01-16T00:00:01+01:00')
+const onOffer = withPromo(config, during)
 
 function env() {
   const db = new DatabaseSync(':memory:')
@@ -24,16 +28,27 @@ function env() {
   return { DB: { prepare }, OWNER_KEY: 'test-only-key' }
 }
 
-const call = (e, method, path, body, key) => handle(new Request(`http://test${path}`, {
+const call = (e, method, path, body, key, now) => handle(new Request(`http://test${path}`, {
   method, body: body && JSON.stringify(body), headers: key ? { Authorization: `Bearer ${encodeURIComponent(key)}` } : {},
-}), e)
+}), e, now)
 const runner = variantKey('runner', 'white', '42')
 const entry = { name: 'Test', phone: '+212 6 00 00 00 00', method: 'delivery', city: 'Casablanca', address: '3 rue Exemple', lines: [{ key: runner, qty: 1 }] }
 
 test('the server sets the price and adds delivery under the free amount', async () => {
-  const reply = await call(env(), 'POST', '/api/orders', { ...entry, total: 1, lines: [{ key: runner, qty: 1, price: 1 }] })
+  const reply = await call(env(), 'POST', '/api/orders', { ...entry, total: 1, lines: [{ key: runner, qty: 1, price: 1 }] }, undefined, during)
   assert.equal(reply.status, 201)
-  assert.equal((await reply.json()).order.total, 349 + 35)
+  assert.equal((await reply.json()).order.total, 319 + 35)
+})
+
+test('the promotion ends by itself, on the page and in orders', async () => {
+  const price = async (now) => (await (await call(env(), 'POST', '/api/orders', entry, undefined, now)).json()).order.subtotal
+  assert.equal(await price(during), 319)
+  assert.equal(await price(after), 399)
+  assert.equal(await price(Date.parse('2026-12-25T23:59:59+01:00')), 399)
+  assert.equal(withPromo(config, after).promo, null)
+  assert.ok(withPromo(config, after).products.every((p) => !p.was))
+  // Every reduction names a real product and really lowers its price.
+  for (const [id, lower] of Object.entries(config.promo.prices)) assert.ok(lower < config.products.find((p) => p.id === id)?.price, id)
 })
 
 test('delivery is free from 500 and pickup is always free', () => {
@@ -87,11 +102,12 @@ test('choosing a size hides what is not available in it', () => {
 })
 
 test('price, colour and sale filters work together, and sorting keeps the list', () => {
-  const find = (choice) => filterProducts(config, { dept: '', audience: '', sizes: { shoes: '', clothes: '' }, ...choice }).map((p) => p.id)
-  assert.ok(find({ min: 90, max: 160 }).every((id) => { const p = config.products.find((x) => x.id === id); return p.price >= 90 && p.price <= 160 }))
+  const find = (choice) => filterProducts(onOffer, { dept: '', audience: '', sizes: { shoes: '', clothes: '' }, ...choice }).map((p) => p.id)
+  assert.ok(find({ min: 90, max: 160 }).every((id) => { const p = onOffer.products.find((x) => x.id === id); return p.price >= 90 && p.price <= 160 }))
   assert.deepEqual(find({ colors: ['black'] }), ['sandal', 'jeans'])
-  assert.deepEqual(find({ sale: true }), ['runner', 'hoodie'])
-  assert.deepEqual(find({ sale: true, max: 300 }), ['hoodie'])
+  assert.deepEqual(find({ sale: true }), ['runner', 'heel', 'hoodie', 'dress'])
+  assert.deepEqual(find({ sale: true, max: 300 }), ['heel', 'hoodie', 'dress'])
+  assert.equal(sortProducts(onOffer.products, 'discount')[0].id, 'hoodie')
   const low = sortProducts(config.products, 'low').map((p) => p.price)
   assert.deepEqual(low, [...low].sort((a, b) => a - b))
   assert.equal(sortProducts(config.products, 'high')[0].price, Math.max(...low))
@@ -119,10 +135,10 @@ test('an order and a complaint alert the owner without personal details, even if
   t.mock.method(globalThis, 'fetch', async (url, options) => { sent.push(JSON.parse(options.body)); return new Response('{}') })
   t.mock.method(console, 'error', () => {})
   const e = { ...env(), TELEGRAM_BOT_TOKEN: 'test-token', TELEGRAM_CHAT_ID: '1' }
-  await call(e, 'POST', '/api/orders', entry)
+  await call(e, 'POST', '/api/orders', entry, undefined, during)
   await call(e, 'POST', '/api/notes', { kind: 'complaint', name: 'Sara', phone: '0600000000', message: 'La taille ne va pas.' })
   assert.equal(sent.length, 2)
-  assert.match(sent[0].text, /New order 1: 384 DH/)
+  assert.match(sent[0].text, /New order 1: 354 DH/)
   assert.match(sent[1].text, /New complaint, message 1\.\nhttp:\/\/test\/#\/owner/)
   assert.doesNotMatch(JSON.stringify(sent), /Sara|0600|Exemple|taille/)
   globalThis.fetch.mock.mockImplementation(async () => { throw new Error('offline') })

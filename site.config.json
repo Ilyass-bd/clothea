@@ -3,14 +3,14 @@
   "whatsappNumber": "+212701146769",
   "phone": "+212 701 146 769",
   "address": {
-    "fr": "24 avenue Exemple, Casablanca",
-    "en": "24 Example Avenue, Casablanca",
-    "ar": "24 شارع المثال، الدار البيضاء"
+    "fr": "Casablanca, Maroc",
+    "en": "Casablanca, Morocco",
+    "ar": "الدار البيضاء، المغرب"
   },
   "hours": {
-    "fr": "Tous les jours, 10:00 à 21:00",
-    "en": "Every day, 10:00 to 21:00",
-    "ar": "كل يوم، من 10:00 إلى 21:00"
+    "fr": "Tous les jours, 10:00 à 22:00",
+    "en": "Every day, 10:00 to 22:00",
+    "ar": "كل يوم، من 10:00 إلى 22:00"
   },
   "delivery": {
     "fee": 35,
@@ -57,6 +57,16 @@
     "men",
     "kids"
   ],
+  "promo": {
+    "from": "2026-12-26",
+    "until": "2027-01-15",
+    "prices": {
+      "runner": 319,
+      "heel": 239,
+      "hoodie": 219,
+      "dress": 279
+    }
+  },
   "products": [
     {
       "id": "runner",
@@ -65,8 +75,7 @@
         "men",
         "women"
       ],
-      "price": 349,
-      "was": 420,
+      "price": 399,
       "sizes": [
         "38",
         "39",
@@ -100,7 +109,7 @@
       "for": [
         "men"
       ],
-      "price": 520,
+      "price": 529,
       "sizes": [
         "40",
         "41",
@@ -133,7 +142,7 @@
       "for": [
         "women"
       ],
-      "price": 290,
+      "price": 299,
       "sizes": [
         "36",
         "37",
@@ -201,7 +210,7 @@
         "women",
         "men"
       ],
-      "price": 180,
+      "price": 199,
       "sizes": [
         "36",
         "37",
@@ -235,7 +244,7 @@
         "men",
         "women"
       ],
-      "price": 160,
+      "price": 179,
       "sizes": [
         "37",
         "38",
@@ -271,7 +280,7 @@
         "men",
         "kids"
       ],
-      "price": 89,
+      "price": 79,
       "sizes": [
         "30",
         "32",
@@ -338,8 +347,7 @@
         "men",
         "women"
       ],
-      "price": 249,
-      "was": 299,
+      "price": 279,
       "sizes": [
         "S",
         "M",
@@ -407,7 +415,7 @@
       "for": [
         "women"
       ],
-      "price": 320,
+      "price": 349,
       "sizes": [
         "S",
         "M",
@@ -438,7 +446,7 @@
       "for": [
         "women"
       ],
-      "price": 450,
+      "price": 449,
       "sizes": [
         "S",
         "M",
@@ -468,7 +476,7 @@
       "for": [
         "men"
       ],
-      "price": 390,
+      "price": 399,
       "sizes": [
         "M",
         "L",
@@ -499,7 +507,7 @@
       "for": [
         "kids"
       ],
-      "price": 119,
+      "price": 59,
       "sizes": [
         "4",
         "6",

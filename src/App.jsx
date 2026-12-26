@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useState } from 'react'
-import config from '../site.config.json'
+import config, { dayMonth } from './shop.js'
 import { changeQty, filterProducts, findVariant, sortProducts, sorts, totals } from '../shared/rules.js'
 import { strings } from './i18n.js'
 import Product from './Product.jsx'
@@ -118,15 +118,18 @@ export default function App() {
     chosen.sale && [t.onSale, { sale: false }],
   ].filter(Boolean)
 
+  const promo = config.promo && Object.entries({ p: config.promo.best, a: dayMonth(config.promo.from, lang), b: dayMonth(config.promo.until, lang) }).reduce((s, [k, v]) => s.replace(`{${k}}`, v), t.promoText)
+
   const slides = [
     { photo: 'hero-1', focus: '50% 25%', title: t.title, lead: t.lead, button: t.shopNow, action: () => browse('') },
     { photo: 'hero-2', focus: '50% 20%', title: t.slideTitle2, lead: t.slideLead2, button: t.clothes, action: () => browse('clothes') },
-    { photo: 'hero-3', focus: '50% 40%', title: t.slideTitle3, lead: t.slideLead3, button: t.onSale, action: () => browse('', { sale: true }) },
-  ]
+    promo && { photo: 'hero-3', focus: '50% 40%', title: t.slideTitle3, lead: promo, button: t.seeOffers, action: () => browse('', { sale: true }) },
+  ].filter(Boolean)
 
   return (
     <>
       <a className="skip" href="#items" onClick={(e) => { e.preventDefault(); document.getElementById('items').focus() }}>{t.skip}</a>
+      {promo && <p className="promo"><span>{promo}</span> <button onClick={() => browse('', { sale: true })}>{t.seeOffers}</button></p>}
       <header className="top wrap">
         <span className="brand"><bdi>{config.name}</bdi></span>
         {tools}
@@ -175,7 +178,7 @@ export default function App() {
             </div>
           )}
           <p className="count" role="status">{t.found.replace('{n}', shown.length)}</p>
-          <p className="terms">{terms(t, lang).delivery} {terms(t, lang).exchange}</p>
+          <p className="terms">{terms(t, lang).delivery} {terms(t, lang).exchange}{promo && ` ${t.promoAfter}`}</p>
           {!shown.length && <p>{t.none} <button className="link" onClick={() => { setDept(''); clear() }}>{t.reset}</button></p>}
           <ul className="grid">
             {shown.map((p) => (

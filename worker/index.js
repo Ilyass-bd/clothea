@@ -1,6 +1,6 @@
 // The server: a Cloudflare Worker with a D1 (SQLite) database. It only handles /api/*.
-import config from '../site.config.json' with { type: 'json' }
-import { checkNote, checkOrder, findVariant, statuses } from '../shared/rules.js'
+import settings from '../site.config.json' with { type: 'json' }
+import { checkNote, checkOrder, findVariant, statuses, withPromo } from '../shared/rules.js'
 import { alert } from './alerts.js'
 
 const day = 86_400_000
@@ -29,7 +29,7 @@ async function createOrder(request, env, now, notify) {
   try { body = JSON.parse(raw) } catch { return json({ error: 'invalid', fields: [] }, 400) }
   // Robots fill the hidden field; they are told all went well and nothing is saved.
   if (body?.website) return json({ ok: true }, 201)
-  const { order, errors } = checkOrder(config, body)
+  const { order, errors } = checkOrder(withPromo(settings, now), body)
   if (errors) return json({ error: 'invalid', fields: errors }, 400)
   const gone = await soldOut(env)
   const missing = order.lines.filter((l) => gone.includes(l.key)).map((l) => l.key)
@@ -119,7 +119,7 @@ export async function handle(request, env, now = Date.now(), ctx) {
   }
   if (route === 'PUT /api/owner/stock') {
     const { key, soldOut: gone } = await request.json().catch(() => ({}))
-    if (!findVariant(config, key) || typeof gone !== 'boolean') return json({ error: 'invalid' }, 400)
+    if (!findVariant(settings, key) || typeof gone !== 'boolean') return json({ error: 'invalid' }, 400)
     await env.DB.prepare(gone ? 'INSERT OR IGNORE INTO sold_out (key) VALUES (?)' : 'DELETE FROM sold_out WHERE key = ?').bind(key).run()
     return json({ soldOut: await soldOut(env) })
   }

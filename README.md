@@ -6,7 +6,9 @@ A demo shop for shoes, sandals and clothes. It is not a real business: the name,
 
 - **Size first:** the customer picks a shoe size and a clothing size and sees only what is available in them.
 - A picture slider, filters (who for, price range, sizes, colour, on sale) and sorting.
-- Colours, sizes, discounts, cart, delivery or pickup, payment on receipt.
+- Promotions with a start and an end date: `promo` in `site.config.json` holds the dates and the lower prices. Outside those dates the normal `price` applies by itself, on the page and in orders.
+  Moroccan law 31-08 asks shops to show the dates, and the crossed-out price must be one the shop really charged. Check this before opening.
+- Colours, sizes, cart, delivery or pickup, payment on receipt.
 - Orders are saved, can be sent on WhatsApp, and the customer sees their status.
 - **Delivery and exchange terms:** shown above the products, in the cart and in the footer. Change `delivery` and `exchangeDays` in `site.config.json`; the wording is in `src/i18n.js`.
 - **Alerts:** a Telegram message for each new order or customer message (see below).

@@ -3,6 +3,21 @@ export const statuses = ['new', 'confirmed', 'shipped', 'delivered', 'cancelled'
 export const methods = ['delivery', 'pickup']
 export const maxQty = 5
 
+/** Off, in percent, for a product on promotion. */
+export const percentOff = (p) => Math.round((1 - p.price / p.was) * 100)
+
+/**
+ * The config as it stands at `now`. During the promotion, reduced products get the lower `price` and keep the normal one
+ * in `was`; outside its dates `promo` is null and every price is the normal one. Dates are whole days in Morocco (UTC+1).
+ */
+export function withPromo(config, now) {
+  const { promo } = config
+  const on = promo && now >= Date.parse(`${promo.from}T00:00:00+01:00`) && now <= Date.parse(`${promo.until}T23:59:59+01:00`)
+  const products = config.products.map((p) => (on && promo.prices[p.id] < p.price ? { ...p, price: promo.prices[p.id], was: p.price } : p))
+  const best = Math.max(0, ...products.filter((p) => p.was).map(percentOff))
+  return { ...config, products, promo: best ? { ...promo, best } : null }
+}
+
 /** One thing on the shelf: a product in one colour and one size. */
 export const variantKey = (id, color, size) => `${id}:${color}:${size}`
 

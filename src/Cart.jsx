@@ -1,6 +1,6 @@
 import { terms } from './terms.js'
 import { useEffect, useRef, useState } from 'react'
-import config from '../site.config.json'
+import config from './shop.js'
 import { changeQty, checkOrder, findVariant, orderMessage, totals, whatsappUrl } from '../shared/rules.js'
 
 const errorKeys = { name: 'errorName', phone: 'errorPhone', city: 'errorCity', address: 'errorAddress' }

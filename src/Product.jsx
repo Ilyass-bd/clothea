@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { inStock, variantKey } from '../shared/rules.js'
+import { inStock, percentOff, variantKey } from '../shared/rules.js'
 
 export default function Product({ product, lang, t, soldOut, mySize, prefer, onAdd }) {
   const [colorId, setColor] = useState('')
@@ -18,11 +18,11 @@ export default function Product({ product, lang, t, soldOut, mySize, prefer, onA
     <li className="product">
       <div className="photo">
         <img src={`/photos/${color.photo ?? product.photo}`} alt={`${product.name[lang]}, ${t.colors[color.id]}`} loading="lazy" width="720" height="960" />
-        {product.was && <span className="badge">-{Math.round((1 - product.price / product.was) * 100)}%</span>}
+        {product.was && <span className="badge"><b dir="ltr">−{percentOff(product)}%</b> {t.promo}</span>}
       </div>
       <h3>{product.name[lang]}</h3>
       <p className="info">{product.info[lang]}</p>
-      <p className="price"><strong>{product.price} {t.dh}</strong>{product.was && <s>{product.was} {t.dh}</s>}</p>
+      <p className="price"><strong>{product.price} {t.dh}</strong>{product.was && <><s>{product.was} {t.dh}</s><span className="save">{t.save.replace('{n}', product.was - product.price)}</span></>}</p>
       {product.colors.length > 1 && <div className="swatches" role="group" aria-label={t.color}>
         {product.colors.map((c) => <button key={c.id} style={{ background: c.hex }} aria-label={t.colors[c.id]} title={t.colors[c.id]} aria-pressed={c.id === color.id} onClick={() => setColor(c.id)} />)}
         <span>{t.colors[color.id]}</span>

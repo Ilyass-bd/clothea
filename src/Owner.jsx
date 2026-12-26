@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import config from '../site.config.json'
+import config from './shop.js'
 import OwnerNotes from './OwnerNotes.jsx'
 import { findVariant, statuses, variantKey, whatsappUrl } from '../shared/rules.js'
 

@@ -1,5 +1,5 @@
 import { terms } from './terms.js'
-import config from '../site.config.json'
+import config from './shop.js'
 import { whatsappUrl } from '../shared/rules.js'
 
 /** Only says what the shop really does: its delivery rule, payment on receipt, pickup, and how to reach it. */
@@ -27,7 +27,7 @@ export default function Footer({ t, lang, tools, browse, write }) {
           <h2>{t.footShop}</h2>
           <ul>
             {config.departments.map((d) => <li key={d}><button onClick={() => browse(d)}>{t[d]}</button></li>)}
-            <li><button onClick={() => browse('', { sale: true })}>{t.onSale}</button></li>
+            {config.promo && <li><button onClick={() => browse('', { sale: true })}>{t.onSale}</button></li>}
           </ul>
         </nav>
         <div>

@@ -1,4 +1,4 @@
-import config from '../site.config.json'
+import config from './shop.js'
 
 /** The delivery and exchange sentences, filled from site.config.json so there is one place to change them. */
 export function terms(t, lang) {
