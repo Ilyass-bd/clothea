@@ -1,6 +1,16 @@
 # Clothea
 
-A demo shop for shoes, sandals and clothes. It is not a real business: the name, products, prices and address are samples.
+A demo online shop for shoes, sandals and clothes. Customers filter by size, order without an account and pay on delivery. The owner follows orders, answers complaints and marks sizes sold out on a protected screen. French, English and Arabic, light and dark.
+
+Live demo: https://clothea.ilyass-bd.workers.dev
+
+![Home page](screenshots/home.png)
+
+![Shop, cart and owner area on a phone](screenshots/overview.png)
+
+**Built with:** React 19, Vite, Cloudflare Workers and D1 (SQLite).
+
+It is not a real business: the products, prices and offers are samples, and the orders in the screenshots are invented.
 
 ## What it does
 
