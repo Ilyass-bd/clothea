@@ -5,5 +5,5 @@
   "compatibility_date": "2026-10-01",
   "assets": { "directory": "dist", "run_worker_first": ["/api/*"] },
   // Replace the id with the one printed by "wrangler d1 create" before publishing online.
-  "d1_databases": [{ "binding": "DB", "database_name": "clothea", "database_id": "00000000-0000-0000-0000-000000000000" }]
+  "d1_databases": [{ "binding": "DB", "database_name": "clothea", "database_id": "af1baf62-3d2c-43c6-ba31-e27010bd2736" }]
 }
