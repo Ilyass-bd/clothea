@@ -83,12 +83,10 @@ Fonts: Archivo and Readex Pro (SIL Open Font License). Photos from [Unsplash](ht
 
 ## Telegram alerts
 
-1. In Telegram, open **@BotFather**, send `/newbot` and follow the questions. It gives you a token.
-2. Add the line `TELEGRAM_BOT_TOKEN=your-token` to `.dev.vars`. Keep the token private.
-3. Open your new bot and send it any message.
-4. Run `npm run alerts`. It saves your chat number and sends a test.
+1. In Telegram, open **@BotFather**, send `/newbot` and follow the questions. It gives you a token. Keep it private.
+2. Run `npm run alerts` and paste the token. The command finds your chat, sends a test and saves both values in the online shop.
 
-Online, set both values once with `npx wrangler secret put TELEGRAM_BOT_TOKEN` and `npx wrangler secret put TELEGRAM_CHAT_ID`.
+To stop the alerts, run `npx wrangler secret delete TELEGRAM_BOT_TOKEN`.
 An alert holds the order or message number, the total and a link. It never holds a customer's name, phone or address.
 
 Photos with a visible brand label (both jeans, the sandals, the T-shirt and the kids set) have that label blurred.
