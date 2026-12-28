@@ -1,6 +1,7 @@
 import { terms } from './terms.js'
 import config from './shop.js'
 import { whatsappUrl } from '../shared/rules.js'
+import MadeBy from './MadeBy.jsx'
 
 /** Only says what the shop really does: its delivery rule, payment on receipt, pickup, and how to reach it. */
 export default function Footer({ t, lang, tools, browse, write }) {
@@ -70,6 +71,6 @@ export default function Footer({ t, lang, tools, browse, write }) {
         {tools}
         <button onClick={() => window.scrollTo({ top: 0 })}>{t.backTop} ↑</button>
       </div>
-    </footer>
+    <MadeBy lang={lang} /></footer>
   )
 }
