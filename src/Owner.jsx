@@ -22,6 +22,7 @@ export default function Owner({ t, lang, tools }) {
     try {
       const [orders, shop, messages] = await Promise.all([api('orders'), fetch('/api/shop'), api('notes')])
       if (orders.status === 401) { setKey(''); setError(t.wrong); return }
+      if (orders.status === 429) { setKey(''); setError(t.lockedOut); return }
       if (!orders.ok || !shop.ok || !messages.ok) throw new Error()
       setNotes(await messages.json())
       setList(await orders.json())

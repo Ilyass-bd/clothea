@@ -1,4 +1,5 @@
 // The server: a Cloudflare Worker with a D1 (SQLite) database. It only handles /api/*.
+import { guard } from './guard.js'
 import settings from '../site.config.json' with { type: 'json' }
 import { checkNote, checkOrder, findVariant, statuses, withPromo } from '../shared/rules.js'
 import { alert } from './alerts.js'
@@ -137,4 +138,4 @@ export async function handle(request, env, now = Date.now(), ctx) {
   return json({ error: 'not-found' }, 404)
 }
 
-export default { fetch: (request, env, ctx) => handle(request, env, Date.now(), ctx) }
+export default { fetch: (request, env, ctx) => guard('clothea', request, env, () => handle(request, env, Date.now(), ctx)) }
