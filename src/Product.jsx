@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { inStock, percentOff, variantKey } from '../shared/rules.js'
 
-export default function Product({ product, lang, t, soldOut, mySize, prefer, onAdd }) {
+export default function Product({ id, product, lang, t, soldOut, mySize, prefer, onAdd }) {
   const [colorId, setColor] = useState('')
   const [picked, setPicked] = useState('')
   const has = (color, size) => !soldOut.includes(variantKey(product.id, color, size))
@@ -15,7 +15,7 @@ export default function Product({ product, lang, t, soldOut, mySize, prefer, onA
   const colorGone = !product.sizes.some((s) => has(color.id, s))
 
   return (
-    <li className="product">
+    <li className="product" id={id} tabIndex={-1}>
       <div className="photo">
         <img src={`/photos/${color.photo ?? product.photo}`} alt={`${product.name[lang]}, ${t.colors[color.id]}`} loading="lazy" width="720" height="960" />
         {product.was && <span className="badge"><b dir="ltr">−{percentOff(product)}%</b> {t.promo}</span>}

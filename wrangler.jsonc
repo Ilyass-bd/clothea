@@ -5,5 +5,12 @@
   "compatibility_date": "2026-10-01",
   "assets": { "directory": "dist", "run_worker_first": ["/api/*"] },
   // Replace the id with the one printed by "wrangler d1 create" before publishing online.
-  "d1_databases": [{ "binding": "DB", "database_name": "clothea", "database_id": "af1baf62-3d2c-43c6-ba31-e27010bd2736" }]
+  "d1_databases": [{ "binding": "DB", "database_name": "clothea", "database_id": "af1baf62-3d2c-43c6-ba31-e27010bd2736" }],
+  // The advice chat (worker/advice.js). Workers AI needs no key; "remote" makes it work in "npm start" too.
+  "ai": { "binding": "AI", "remote": true },
+  // At most 8 questions a minute for one client and 40 for the whole site.
+  "ratelimits": [
+    { "name": "CLIENT_LIMIT", "namespace_id": "4221", "simple": { "limit": 8, "period": 60 } },
+    { "name": "SHOP_LIMIT", "namespace_id": "4222", "simple": { "limit": 40, "period": 60 } }
+  ]
 }

@@ -1,7 +1,13 @@
 import { useCallback, useEffect, useLayoutEffect, useState } from 'react'
 import config, { dayMonth } from './shop.js'
-import { changeQty, filterProducts, findVariant, sortProducts, sorts, totals } from '../shared/rules.js'
+import { changeQty, filterProducts, findVariant, sortProducts, sorts, totals, whatsappUrl } from '../shared/rules.js'
 import { strings } from './i18n.js'
+import { entries } from './entries.js'
+import { common, texts } from './helper-texts.js'
+import { reveal } from './search.js'
+import Search from './Search.jsx'
+import Helper, { HelperButton } from './Helper.jsx'
+import { Drawer, MenuButton, Sidebar } from './Menu.jsx'
 import Product from './Product.jsx'
 import Cart from './Cart.jsx'
 import Owner from './Owner.jsx'
@@ -33,6 +39,8 @@ export default function App() {
   const [filtering, setFiltering] = useState(false)
   const [cart, setCart] = useState(firstCart)
   const [open, setOpen] = useState(false)
+  const [menu, setMenu] = useState(false)
+  const [helper, setHelper] = useState(false)
   const [notice, setNotice] = useState(0)
   const [soldOut, setSoldOut] = useState([])
   const [last, setLast] = useState(() => read('last'))
@@ -41,6 +49,7 @@ export default function App() {
   const [lastNote, setLastNote] = useState(() => read('note'))
   const [answer, setAnswer] = useState(null)
   const t = strings[lang]
+  const words = texts[lang]
 
   useEffect(() => {
     if (!lastNote) return
@@ -108,6 +117,30 @@ export default function App() {
   const count = cart.reduce((sum, l) => sum + l.qty, 0)
   const browse = (value, extra = {}) => { setDept(value); setChosen({ ...noFilters, ...extra }); document.getElementById('items').scrollIntoView() }
 
+  // Everything is shown again first, in case a filter hides the article.
+  const show = (id) => { setDept(''); clear(); reveal(`item-${id}`) }
+  const go = (value, extra) => { setDept(value); setChosen({ ...noFilters, ...extra }); reveal('items', 'start') }
+  const countOf = (test) => config.products.filter(test).length
+  const groups = [
+    { title: t.dept, links: ['', ...config.departments].map((v) => ({
+      label: v ? t[v] : t.all, count: countOf((p) => !v || p.dept === v), current: dept === v && !chosen.audience && !chosen.sale, onClick: () => go(v),
+    })) },
+    { title: t.audience, links: config.audiences.map((a) => ({ label: t[a], count: countOf((p) => p.for.includes(a)), current: chosen.audience === a, onClick: () => go('', { audience: a }) })) },
+    { links: [
+      config.promo && { label: t.onSale, count: countOf((p) => p.was), current: chosen.sale, onClick: () => go('', { sale: true }) },
+      { label: words.button, onClick: () => setHelper(true) },
+      { label: t.writeUs, onClick: () => setWriting(true) },
+      { label: words.contact, onClick: () => reveal('contact', 'start') },
+    ].filter(Boolean) },
+  ]
+  const suggestion = (id) => {
+    const p = config.products.find((x) => x.id === id)
+    return p && {
+      name: p.name[lang], info: p.info[lang], price: `${p.price} ${t.dh}`, photo: `/photos/${p.photo ?? p.colors[0].photo}`,
+      show: () => show(id), act: { label: words.pick, run: () => show(id) },
+    }
+  }
+
   // Each choice in force, with the way to undo it.
   const active = [
     chosen.audience && [t[chosen.audience], { audience: '' }],
@@ -131,9 +164,11 @@ export default function App() {
       <a className="skip" href="#items" onClick={(e) => { e.preventDefault(); document.getElementById('items').focus() }}>{t.skip}</a>
       {promo && <p className="promo"><span>{promo}</span> <button onClick={() => browse('', { sale: true })}>{t.seeOffers}</button></p>}
       <header className="top wrap">
+        <MenuButton label={words.menu} onClick={() => setMenu(true)} />
         <span className="brand"><bdi>{config.name}</bdi></span>
         {tools}
         <button className="cart-button" onClick={() => setOpen(true)}>{t.cart} <span>{count}</span></button>
+        <Search lang={lang} entries={entries(lang)} onPick={show} onHelp={() => setHelper(true)} />
       </header>
 
       <main>
@@ -159,34 +194,37 @@ export default function App() {
           ))}
         </nav>
 
-        <section className="wrap" id="items" tabIndex={-1}>
-          <div className="toolbar">
-            <div className="filters" role="group" aria-label={t.dept}>
-              {['', ...config.departments].map((v) => <button key={v} aria-pressed={dept === v} onClick={() => setDept(v)}>{v ? t[v] : t.all}</button>)}
+        <div className="with-sidebar">
+          <Sidebar label={words.menu} groups={groups} />
+          <section className="wrap" id="items" tabIndex={-1}>
+            <div className="toolbar">
+              <div className="filters" role="group" aria-label={t.dept}>
+                {['', ...config.departments].map((v) => <button key={v} aria-pressed={dept === v} onClick={() => setDept(v)}>{v ? t[v] : t.all}</button>)}
+              </div>
+              <div className="tool-row">
+                <button className="filter-button" aria-haspopup="dialog" onClick={() => setFiltering(true)}>{t.filters}{active.length > 0 && <span>{active.length}</span>}</button>
+                <label className="sort"><span>{t.sort}</span>
+                  <select value={sort} onChange={(e) => setSort(e.target.value)}>{sorts.map((s) => <option key={s} value={s}>{t.sorts[s]}</option>)}</select>
+                </label>
+              </div>
             </div>
-            <div className="tool-row">
-              <button className="filter-button" aria-haspopup="dialog" onClick={() => setFiltering(true)}>{t.filters}{active.length > 0 && <span>{active.length}</span>}</button>
-              <label className="sort"><span>{t.sort}</span>
-                <select value={sort} onChange={(e) => setSort(e.target.value)}>{sorts.map((s) => <option key={s} value={s}>{t.sorts[s]}</option>)}</select>
-              </label>
-            </div>
-          </div>
-          {active.length > 0 && (
-            <div className="active">
-              {active.map(([label, undo]) => <button key={label} onClick={() => change(undo)} aria-label={`${t.remove}: ${label}`}><bdi>{label}</bdi> ×</button>)}
-              <button className="link" onClick={clear}>{t.clearAll}</button>
-            </div>
-          )}
-          <p className="count" role="status">{t.found.replace('{n}', shown.length)}</p>
-          <p className="terms">{terms(t, lang).delivery} {terms(t, lang).exchange}{promo && ` ${t.promoAfter}`}</p>
-          {!shown.length && <p>{t.none} <button className="link" onClick={() => { setDept(''); clear() }}>{t.reset}</button></p>}
-          <ul className="grid">
-            {shown.map((p) => (
-              <Product key={p.id} product={p} lang={lang} t={t} soldOut={soldOut} prefer={chosen.colors} mySize={p.dept === 'clothes' ? sizes.clothes : sizes.shoes}
-                onAdd={(key) => { setCart((now) => changeQty(now, key, 1)); setNotice(Date.now()) }} />
-            ))}
-          </ul>
-        </section>
+            {active.length > 0 && (
+              <div className="active">
+                {active.map(([label, undo]) => <button key={label} onClick={() => change(undo)} aria-label={`${t.remove}: ${label}`}><bdi>{label}</bdi> ×</button>)}
+                <button className="link" onClick={clear}>{t.clearAll}</button>
+              </div>
+            )}
+            <p className="count" role="status">{t.found.replace('{n}', shown.length)}</p>
+            <p className="terms">{terms(t, lang).delivery} {terms(t, lang).exchange}{promo && ` ${t.promoAfter}`}</p>
+            {!shown.length && <p>{t.none} <button className="link" onClick={() => { setDept(''); clear() }}>{t.reset}</button></p>}
+            <ul className="grid">
+              {shown.map((p) => (
+                <Product key={p.id} id={`item-${p.id}`} product={p} lang={lang} t={t} soldOut={soldOut} prefer={chosen.colors} mySize={p.dept === 'clothes' ? sizes.clothes : sizes.shoes}
+                  onAdd={(key) => { setCart((now) => changeQty(now, key, 1)); setNotice(Date.now()) }} />
+              ))}
+            </ul>
+          </section>
+        </div>
       </main>
 
       <Footer t={t} lang={lang} tools={tools} browse={browse} write={(kind) => setWriting(kind === 'exchange' ? kind : true)} />
@@ -198,6 +236,9 @@ export default function App() {
           <span>{totals(cart, config, 'pickup').total} {t.dh}</span>
         </button>
       )}
+      <HelperButton lang={lang} raised={count > 0} onClick={() => setHelper(true)} />
+      <Drawer open={menu} onClose={() => setMenu(false)} label={words.menu} closeLabel={common[lang].close} groups={groups} />
+      <Helper open={helper} onClose={() => setHelper(false)} lang={lang} item={suggestion} contactUrl={(text) => whatsappUrl(config.whatsappNumber, text)} />
       <Filters open={filtering} onClose={() => setFiltering(false)} t={t} filters={filters} change={change} clear={clear} count={shown.length} />
       <Contact open={Boolean(writing)} kind={writing === 'exchange' ? writing : undefined} onClose={() => setWriting(false)} t={t} orderNumber={last?.id} onSent={(note) => { setLastNote(note); setAnswer({ status: 'new', reply: '' }); write('note', note) }} />
       <Cart open={open} onClose={() => setOpen(false)} cart={cart} setCart={setCart} lang={lang} t={t}

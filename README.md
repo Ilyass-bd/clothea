@@ -18,6 +18,7 @@ It is not a real business: the products, prices and offers are samples, and the 
 - A picture slider, filters (who for, price range, sizes, colour, on sale) and sorting.
 - Promotions with a start and an end date: `promo` in `site.config.json` holds the dates and the lower prices. Outside those dates the normal `price` applies by itself, on the page and in orders.
   Moroccan law 31-08 asks shops to show the dates, and the crossed-out price must be one the shop really charged. Check this before opening.
+- A search bar, a side menu and an AI chat that puts outfits together (see below).
 - Colours, sizes, cart, delivery or pickup, payment on receipt.
 - Orders are saved, can be sent on WhatsApp, and the customer sees their status.
 - **Delivery and exchange terms:** shown above the products, in the cart and in the footer. Change `delivery` and `exchangeDays` in `site.config.json`; the wording is in `src/i18n.js`.
@@ -39,6 +40,16 @@ Delivery costs 35 DH, free from 500 DH. Orders are deleted after 90 days. A phon
 Edit `site.config.json`. Photos are in `public/photos/`; a product has a `photo`, or one per colour.
 
 Stock is marked sold out by hand; the shop does not count pieces.
+
+## Search, side menu and AI advice
+
+- **Search bar:** articles by name, description, department, colour or who they are for. Accents, capitals and Arabic spelling variants do not matter, and results appear while typing. What can be found is built in `src/entries.js`.
+- **Side menu:** the sections of the site, one tap away.
+- **AI advice chat:** it suggests an article or a whole outfit for an occasion, a size and a budget, with the prices of the day. It can only suggest what is in `site.config.json`: anything else the AI might invent is removed by the server. What it knows and its rules are in `worker/advice.js`, its texts in `src/helper-texts.js`.
+
+The chat runs on Cloudflare Workers AI and needs no key. Cloudflare's free plan includes a daily allowance **shared by all the sites of the same account**; once it is used up, the chat says it is unavailable and offers WhatsApp, and the rest of the site keeps working. On a paid plan, use above the allowance is billed. One client can ask at most 8 questions a minute and the whole site 40 (`wrangler.jsonc`).
+
+**Privacy:** what a client writes in the chat is sent to Cloudflare to get the answer. The site does not save or log it, and the chat asks clients not to write personal details.
 
 ## Run it
 

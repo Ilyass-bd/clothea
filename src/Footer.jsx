@@ -13,7 +13,7 @@ export default function Footer({ t, lang, tools, browse, write }) {
   ]
 
   return (
-    <footer className="foot">
+    <footer className="foot" id="contact" tabIndex={-1}>
       <ul className="wrap services">
         {services.map(([title, text]) => <li key={title}><h2>{title}</h2><p>{text}</p></li>)}
       </ul>
